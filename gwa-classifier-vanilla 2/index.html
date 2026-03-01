@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Typically in Flask/Django you will change this href to a static template tag -->
+  <!-- e.g. Flask: href="{{ url_for('static', filename='css/styles.css') }}" -->
+  <!-- e.g. Django: href="{% static 'css/styles.css' %}" -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <title>Academic Performance Classifier</title>
+  <meta name="description" content="Predict HIGH vs LOW academic performance from mobile app usage." />
+</head>
+
+<body>
+  <main class="page">
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>Academic Performance Classifier</h1>
+          <p class="muted">Predicts HIGH vs LOW academic performance from mobile app usage categories.</p>
+        </div>
+      </header>
+
+      <!-- The form submits a POST request to the backend (/predict or /) -->
+      <form action="/predict" method="POST" class="grid">
+
+        <!-- LEFT: Inputs -->
+        <article class="card card-span-2">
+          <div class="card-header">
+            <h2>Inputs</h2>
+          </div>
+          <div class="card-body stack">
+            <div class="stack-sm">
+              <label for="studentName">Student name (optional)</label>
+              <!-- Pre-filling values using Jinja/Django template syntax as examples -->
+              <input id="studentName" name="studentName" class="input" type="text" placeholder="e.g., Juan Dela Cruz" />
+            </div>
+
+            <hr class="sep" />
+
+            <div class="two-col">
+              <div class="stack-sm">
+                <label for="entertainment">Entertainment (minutes)</label>
+                <input id="entertainment" name="entertainment" class="input" type="number" min="0" required />
+              </div>
+              <div class="stack-sm">
+                <label for="educationBusiness">Education / Business (minutes)</label>
+                <input id="educationBusiness" name="educationBusiness" class="input" type="number" min="0" required />
+              </div>
+              <div class="stack-sm">
+                <label for="games">Games (minutes)</label>
+                <input id="games" name="games" class="input" type="number" min="0" required />
+              </div>
+              <div class="stack-sm">
+                <label for="healthWellness">Health / Wellness (minutes)</label>
+                <input id="healthWellness" name="healthWellness" class="input" type="number" min="0" required />
+              </div>
+            </div>
+
+            <hr class="sep" />
+
+            <button type="submit" class="btn btn-primary">Run Prediction</button>
+          </div>
+        </article>
+
+        <!-- RIGHT: Prediction Results -->
+        <article class="card">
+          <div class="card-header">
+            <h2>Prediction</h2>
+          </div>
+
+          <div class="card-body stack">
+            <!-- 
+              The backend returns `prediction_label` (e.g. HIGH or LOW) and `probability_low`.
+              If these variables are present, we display the result. Otherwise, prompt the user.
+            -->
+            <!-- When the backend returns a prediction, uncomment this and replace the below block -->
+            <!-- 
+            <div class="panel">
+              <div class="muted" style="font-size: 12px;">Predicted class</div>
+              <div class="pred">{{ prediction_label }}</div>
+              <div class="muted" style="margin-top: 8px;">
+                P(LOW) = <span class="tabular strong">{{ probability_low }}%</span>
+              </div>
+            </div> 
+            -->
+
+            <div class="panel">
+              <div class="muted" style="font-size: 12px;">Predicted class</div>
+              <div class="pred">Waiting...</div>
+              <div class="muted" style="margin-top: 8px;">
+                P(LOW) = <span class="tabular strong">--%</span>
+              </div>
+              <div class="muted" style="margin-top: 12px; font-size: 12px;">
+                <em>Submit the form to see the prediction results from the Python backend.</em>
+              </div>
+            </div>
+          </div>
+        </article>
+      </form>
+    </div>
+  </main>
+</body>
+
+</html>
